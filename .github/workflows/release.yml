@@ -17,10 +17,10 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: upstream/ant-design/package-lock.json
       - name: 安装并验证
         run: |
-          npm ci
-          npm run typecheck
+          npm run setup
           npm run build
       - name: 打包并创建 GitHub Release
         env:

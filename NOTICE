@@ -1,8 +1,8 @@
-TL Design 通过 antd 6.7.3 使用 Ant Design 的组件实现。
+TL Design 0.0.1 从 Ant Design 6.7.3 的源码构建。
 
 上游源码：https://github.com/ant-design/ant-design/tree/6.7.3
 上游授权：MIT
 上游版权：Copyright (c) 2015-present Ant UED
 许可正文：https://github.com/ant-design/ant-design/blob/6.7.3/LICENSE
 
-TL Design 自有代码的许可正文见 COPYING。
+源码快照位于 upstream/ant-design。许可正文见 LICENSE。
