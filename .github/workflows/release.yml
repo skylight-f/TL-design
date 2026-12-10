@@ -17,11 +17,12 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: upstream/ant-design/package-lock.json
       - name: 安装并验证
         run: |
-          npm run setup
-          npm run build
+          npm ci --ignore-scripts --package-lock=true
+          npm run compile
+          mkdir -p dist
+          cp components/style/antd.css components/style/reset.css dist/
       - name: 打包并创建 GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
