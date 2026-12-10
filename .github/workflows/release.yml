@@ -1,0 +1,33 @@
+name: TL Design release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: 安装并验证
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+      - name: 打包并创建 GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          test "$GITHUB_REF_NAME" = "v$version"
+          archive="$(npm pack --ignore-scripts --silent)"
+          gh release create "$GITHUB_REF_NAME" "$archive" --verify-tag \
+            --title "TL Design $version" --notes "安装包由此标签对应的源码构建。"
